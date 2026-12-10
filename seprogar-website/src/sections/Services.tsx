@@ -36,12 +36,15 @@ export const Services = () => {
   }, []);
 
   return (
-    <section id="servicios" className="relative py-16 md:py-20 overflow-hidden">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F37021]/35 to-transparent" />
+    <section id="servicios" className="relative py-16 md:py-24 overflow-hidden">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F37021]/40 to-transparent" />
+      <div className="absolute -left-24 top-24 h-72 w-72 rounded-full bg-[#F37021]/10 blur-3xl pointer-events-none" />
+      <div className="absolute -right-20 bottom-10 h-64 w-64 rounded-full bg-[#0F4C81]/12 blur-3xl pointer-events-none" />
+
       <div className="container mx-auto px-4 relative z-10">
-        <div className="mb-9 md:mb-11 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div className="mb-10 md:mb-14 flex flex-col md:flex-row md:items-end md:justify-between gap-5">
           <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#F37021] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#F37021] mb-3">
               {intro.eyebrow}
             </p>
             <h2 className="font-display text-3xl md:text-5xl font-extrabold text-foreground leading-tight">
@@ -64,45 +67,46 @@ export const Services = () => {
         ) : null}
 
         {!loading && !error && items.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-5">
             {items.map((item, index) => {
               const imageUrl = getPublicMediaUrl(item.imagen_portada);
-              const featured = index === 0 && items.length > 2;
               return (
                 <motion.div
                   key={item.id}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 22 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-30px' }}
-                  transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.25) }}
-                  className={featured ? 'sm:col-span-2 lg:col-span-1 lg:row-span-1' : ''}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.45, delay: Math.min(index * 0.04, 0.28) }}
                 >
                   <Link
                     to={`/servicios/${item.slug}`}
-                    className="group relative block overflow-hidden rounded-3xl border border-theme bg-surface shadow-[0_18px_40px_-28px_rgba(15,23,42,0.4)] transition-all duration-500 hover:border-[#F37021]/40 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F37021] focus-visible:ring-offset-2"
+                    className="group relative block overflow-hidden rounded-[1.75rem] border border-theme bg-surface shadow-[0_22px_50px_-32px_rgba(15,23,42,0.55)] transition-all duration-500 hover:border-[#F37021]/45 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-28px_rgba(243,112,33,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F37021] focus-visible:ring-offset-2"
                   >
-                    <div className={`relative overflow-hidden bg-slate-100 dark:bg-slate-800 ${featured ? 'aspect-[16/11]' : 'aspect-[4/3]'}`}>
+                    <div className="relative aspect-[4/5] sm:aspect-[5/6] overflow-hidden bg-slate-100 dark:bg-slate-800">
                       {imageUrl ? (
                         <img
-                          src={imageUrl}
+                          src={`${imageUrl}${imageUrl.includes('?') ? '&' : '?'}v=2`}
                           alt={`Servicio de ${item.nombre} — SEPROGAR`}
                           loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]"
                         />
                       ) : (
                         <div className="h-full w-full flex items-center justify-center bg-gradient-to-br from-[#000336] to-[#0F4C81] text-white/80">
                           <Wrench className="w-8 h-8" />
                         </div>
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#000336]/85 via-[#000336]/25 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-95" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#000336] via-[#000336]/45 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-95" />
+                      <div className="absolute left-4 top-4 inline-flex h-9 min-w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 px-2.5 text-xs font-bold text-white backdrop-blur-md">
+                        {String(index + 1).padStart(2, '0')}
+                      </div>
                       <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
                         <div className="flex items-end justify-between gap-3">
                           <div className="min-w-0">
-                            <h3 className="font-display text-lg md:text-xl font-bold text-white truncate">
+                            <h3 className="font-display text-lg md:text-xl font-bold text-white">
                               {item.nombre}
                             </h3>
                             {item.descripcion_breve ? (
-                              <p className="mt-1 text-xs md:text-sm text-white/75 line-clamp-2">
+                              <p className="mt-1.5 text-xs md:text-sm text-white/75 line-clamp-2 leading-relaxed">
                                 {item.descripcion_breve}
                               </p>
                             ) : null}

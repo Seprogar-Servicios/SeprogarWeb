@@ -24,8 +24,9 @@ export function StickyWhatsApp() {
       }`}
       aria-label="Escribir por WhatsApp"
     >
-      <MessageCircle className="h-5 w-5" />
-      <span className="hidden sm:inline">WhatsApp</span>
+      <span className="absolute inset-0 rounded-full bg-[#25D366]/40 animate-ping opacity-40" aria-hidden />
+      <MessageCircle className="relative h-5 w-5" />
+      <span className="relative hidden sm:inline">WhatsApp</span>
     </a>
   );
 }

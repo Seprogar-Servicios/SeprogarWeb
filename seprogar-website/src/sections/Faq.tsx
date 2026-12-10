@@ -10,8 +10,9 @@ export const Faq = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="relative py-16 md:py-20 overflow-hidden">
-      <div className="absolute inset-0 mesh-grid opacity-25 pointer-events-none" />
+    <section id="faq" className="relative py-16 md:py-24 overflow-hidden">
+      <div className="absolute inset-0 section-glow pointer-events-none" />
+      <div className="absolute inset-0 mesh-grid opacity-20 pointer-events-none" />
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:items-start">
@@ -31,14 +32,14 @@ export const Faq = () => {
               {faq.highlight ? <span className="text-gradient-brand">{faq.highlight}</span> : null}
             </h2>
             <p className="text-muted text-sm md:text-base leading-relaxed mb-5">{faq.subheadline}</p>
-            <div className="rounded-2xl border border-theme bg-surface p-5">
+            <div className="rounded-[1.5rem] border border-theme bg-surface p-5 shadow-[0_18px_40px_-30px_rgba(15,23,42,0.45)]">
               <p className="font-display font-bold text-foreground mb-1">{faq.cta_title}</p>
               <p className="text-sm text-muted mb-4 leading-relaxed">{faq.cta_body}</p>
               <a
                 href={whatsappLink(content.settings.whatsapp, faq.cta_message)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F37021] to-[#FF9E5E] px-5 py-3 text-sm font-semibold text-white shadow-brand"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#F37021] to-[#FF9E5E] px-5 py-3 text-sm font-semibold text-white shadow-brand hover:brightness-105 transition"
               >
                 <MessageCircle className="h-4 w-4" />
                 {faq.cta_label}
@@ -46,7 +47,7 @@ export const Faq = () => {
             </div>
           </motion.div>
 
-          <div className="grid gap-2.5 sm:grid-cols-1">
+          <div className="grid gap-3">
             {faq.items.map((item, index) => {
               const isOpen = openIndex === index;
               return (
@@ -56,7 +57,9 @@ export const Faq = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: Math.min(index * 0.03, 0.2) }}
-                  className="rounded-2xl border border-theme bg-surface overflow-hidden"
+                  className={`rounded-2xl border bg-surface overflow-hidden transition-colors ${
+                    isOpen ? 'border-[#F37021]/40 shadow-[0_16px_36px_-28px_rgba(243,112,33,0.45)]' : 'border-theme'
+                  }`}
                 >
                   <button
                     type="button"

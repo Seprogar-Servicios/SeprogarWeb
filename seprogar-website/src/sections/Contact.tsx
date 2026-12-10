@@ -49,30 +49,30 @@ Muchas gracias.`;
   };
 
   return (
-    <section id="contacto" className="relative py-16 md:py-20 overflow-hidden">
-      {/* Elementos decorativos */}
-      <div className="absolute -top-20 -right-20 w-64 h-64 bg-[#F37021]/10 rounded-full mix-blend-multiply filter blur-3xl"></div>
-      <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-[#000336]/10 rounded-full mix-blend-multiply filter blur-3xl"></div>
-      
+    <section id="contacto" className="relative py-16 md:py-24 overflow-hidden">
+      <div className="absolute -top-20 -right-20 w-64 h-64 bg-[#F37021]/10 rounded-full mix-blend-multiply filter blur-3xl" />
+      <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-[#000336]/10 rounded-full mix-blend-multiply filter blur-3xl" />
+      <div className="absolute inset-0 section-glow pointer-events-none" />
+
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
-          <span className="inline-block text-[#F37021] text-sm font-medium mb-3 px-3 py-1 bg-orange-50 dark:bg-orange-500/10 rounded-full">
+          <span className="inline-flex items-center text-[#F37021] text-xs font-semibold tracking-[0.14em] uppercase mb-3 px-3 py-1.5 bg-orange-50 dark:bg-orange-500/10 rounded-full">
             Contacto
           </span>
           <h2 className="font-display text-4xl md:text-5xl font-extrabold text-foreground mb-4">
             Contácta<span className="text-gradient-brand">nos</span>
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#F37021] to-orange-400 mx-auto mb-6 rounded-full"></div>
-          <p className="text-muted max-w-2xl mx-auto text-lg">
-        Estamos listos para atenderte. Completá el formulario y te respondemos a la brevedad.
-      </p>
-    </motion.div>
+          <div className="w-20 h-1.5 bg-gradient-to-r from-[#F37021] to-orange-400 mx-auto mb-6 rounded-full" />
+          <p className="text-muted max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
+            Estamos listos para atenderte. Completá el formulario y te respondemos a la brevedad.
+          </p>
+        </motion.div>
 
     <div className="space-y-12">
       {/* Sección superior: Formulario e Información */}

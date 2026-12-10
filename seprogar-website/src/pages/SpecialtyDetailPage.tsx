@@ -264,19 +264,14 @@ export function SpecialtyDetailPage() {
                 )}
               </section>
 
-              <section>
-                <div className="flex items-center gap-2 mb-6">
-                  <Users className="w-5 h-5 text-[#F37021]" />
-                  <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">
-                    Equipo de trabajo
-                  </h2>
-                </div>
-                {data.personas.length === 0 ? (
-                  <EmptyState
-                    title="Equipo por confirmar"
-                    description="Cuando haya integrantes asignados a esta especialidad, aparecerán aquí."
-                  />
-                ) : (
+              {data.personas.length > 0 ? (
+                <section>
+                  <div className="flex items-center gap-2 mb-6">
+                    <Users className="w-5 h-5 text-[#F37021]" />
+                    <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">
+                      Equipo de trabajo
+                    </h2>
+                  </div>
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     {data.personas.map((persona) => {
                       const photo = getPublicMediaUrl(persona.fotografia_path);
@@ -307,8 +302,8 @@ export function SpecialtyDetailPage() {
                       );
                     })}
                   </div>
-                )}
-              </section>
+                </section>
+              ) : null}
             </div>
           ) : null}
         </div>

@@ -11,8 +11,9 @@ export const WhyUs = () => {
   const photo = safeImageUrl(about.photo_url) || null;
 
   return (
-    <section id="nosotros" className="relative py-16 md:py-20 overflow-hidden">
+    <section id="nosotros" className="relative py-16 md:py-24 overflow-hidden">
       <div className="absolute inset-0 bg-surface/70" />
+      <div className="absolute inset-0 section-glow pointer-events-none" />
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="grid gap-5 lg:grid-cols-2 lg:gap-6 lg:items-stretch mb-5 md:mb-6">
